@@ -22,9 +22,6 @@ jobs:
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
 
-    # Se você tiver o arquivo gradlew localmente, suba-o também. 
-    # Se não, o GitHub pode gerar, mas o ideal é ter o gradlew na raiz.
-    
     - name: Build with Gradle
       run: ./gradlew assembleDebug
 
