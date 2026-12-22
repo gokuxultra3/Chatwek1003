@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">ChatGPT</string>
+    <string name="start_service">Iniciar Painel</string>
+    <string name="stop_service">Parar Painel</string>
+</resources>
