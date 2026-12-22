@@ -21,9 +21,13 @@ jobs:
         distribution: 'temurin'
         cache: gradle
 
-    # Corrigido: Usa a ação oficial para configurar o Gradle e baixar o wrapper se necessário
-    - name: Setup Gradle
-      uses: gradle/gradle-build-action@v2
+    # Passo 1: Gera o wrapper (gradlew) caso ele não exista
+    - name: Generate Gradle Wrapper
+      run: ./gradlew --version || gradle wrapper
+
+    # Passo 2: Torna o gerado executável
+    - name: Grant execute permission for gradlew
+      run: chmod +x gradlew
 
     - name: Build with Gradle
       run: ./gradlew assembleDebug
