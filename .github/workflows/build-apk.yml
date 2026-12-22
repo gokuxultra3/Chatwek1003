@@ -3,8 +3,6 @@ name: Build ChatGPT APK
 on:
   push:
     branches: [ main ]
-  pull_request:
-    branches: [ main ]
 
 jobs:
   build:
@@ -24,9 +22,11 @@ jobs:
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
 
+    # Se você tiver o arquivo gradlew localmente, suba-o também. 
+    # Se não, o GitHub pode gerar, mas o ideal é ter o gradlew na raiz.
+    
     - name: Build with Gradle
-      # O wrapper vai baixar a versão 8.10.2 definida no properties acima
-      run: ./gradlew assembleDebug --no-daemon
+      run: ./gradlew assembleDebug
 
     - name: Upload APK
       uses: actions/upload-artifact@v4
